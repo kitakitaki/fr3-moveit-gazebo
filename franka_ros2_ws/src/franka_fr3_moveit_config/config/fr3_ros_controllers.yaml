@@ -19,8 +19,12 @@
 /**:
   fr3_arm_controller:
     ros__parameters:
+      # 假硬件走 mock_components/GenericSystem，它按"同名接口"把命令值复制成
+      # 状态值，只对 position / velocity 命令有效。若这里用 effort，mock 找不到
+      # 同名状态接口，position 会一直停在初值，表现为"规划成功但机械臂不动"。
+      # 接真机时改回 effort，并取消下面 gains 的注释。
       command_interfaces:
-        - effort
+        - position
       state_interfaces:
         - position
         - velocity
@@ -32,11 +36,12 @@
         - fr3_joint5
         - fr3_joint6
         - fr3_joint7
-      gains:
-        fr3_joint1: { p: 600., d: 30., i: 0., i_clamp: 1. }
-        fr3_joint2: { p: 600., d: 30., i: 0., i_clamp: 1. }
-        fr3_joint3: { p: 600., d: 30., i: 0., i_clamp: 1. }
-        fr3_joint4: { p: 600., d: 30., i: 0., i_clamp: 1. }
-        fr3_joint5: { p: 250., d: 10., i: 0., i_clamp: 1. }
-        fr3_joint6: { p: 150., d: 10., i: 0., i_clamp: 1. }
-        fr3_joint7: { p: 50., d: 5., i: 0., i_clamp: 1. }
+      # 真机 effort 模式下的 PI 增益，position 命令模式下不使用
+      # gains:
+      #   fr3_joint1: { p: 600., d: 30., i: 0., i_clamp: 1. }
+      #   fr3_joint2: { p: 600., d: 30., i: 0., i_clamp: 1. }
+      #   fr3_joint3: { p: 600., d: 30., i: 0., i_clamp: 1. }
+      #   fr3_joint4: { p: 600., d: 30., i: 0., i_clamp: 1. }
+      #   fr3_joint5: { p: 250., d: 10., i: 0., i_clamp: 1. }
+      #   fr3_joint6: { p: 150., d: 10., i: 0., i_clamp: 1. }
+      #   fr3_joint7: { p: 50., d: 5., i: 0., i_clamp: 1. }

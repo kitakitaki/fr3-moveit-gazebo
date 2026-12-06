@@ -229,6 +229,8 @@ colcon build --symlink-install \
 
 ## 常见问题
 
+完整的问题排查记录（含根因分析与源码证据）见 [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)。下面是高频问题的速查版。
+
 **`Package 'franka_gazebo_bringup' not found`**
 没有编译该包，或没有 source `install/setup.bash`。
 
@@ -251,6 +253,8 @@ robotics/
 ├── Dockerfile
 ├── compose.yaml
 ├── README.md
+├── docs/
+│   └── TROUBLESHOOTING.md         # 故障与排查记录（现象 / 根因 / 证据 / 验证）
 ├── scripts/
 │   ├── smoke_test.sh              # 环境自检
 │   ├── fr3_inverse_kinematics.py  # 独立 MDH + 数值 IK（用于交叉验证 MoveIt）
