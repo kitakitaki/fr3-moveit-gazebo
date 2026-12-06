@@ -1,0 +1,16 @@
+# colcon 构建产物（可由 colcon build 重新生成）
+franka_ros2_ws/build/
+franka_ros2_ws/install/
+franka_ros2_ws/log/
+
+# 上游仓库的 .git 历史（重命名保留，避免嵌套仓库）
+**/.git-upstream/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 编辑器与系统
+.DS_Store
+*.swp
+*~

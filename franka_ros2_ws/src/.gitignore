@@ -1,0 +1,22 @@
+.env
+.idea
+.vscode
+.devcontainer/devcontainer-lock.json
+*.pyc
+COLCON_IGNORE
+AMENT_IGNORE
+cmake-build-*/
+build/
+install/
+log/
+
+# 网格资产体积过大（约 190 MB），不纳入版本管理
+franka_description/meshes/
+
+# 与 FR3 无关的第三方包，保持上游 .repos 拉取方式
+olvx_descriptions_module
+zed_description
+
+activity.log
+task.md
+test-status.md
