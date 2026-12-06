@@ -9,7 +9,7 @@
 | Docker 环境 | ✅ 可用 | 镜像 `robotics-coursework:jazzy-harmonic`（约 6.7 GB） |
 | 工作空间编译 | ✅ 完成 | `franka_ros2_ws/install` |
 | Gazebo bringup 包 | ✅ 已补齐 | 之前被 `--packages-ignore` 跳过，已单独编译 |
-| MoveIt 规划（假硬件） | ⬜ 待验证 | `moveit.launch.py` 尚未完整跑通 |
+| MoveIt 规划（假硬件） | ✅ 已验证 | Plan + Execute 可驱动关节；控制器改用 `position` 接口，见 BUG-001 |
 | MoveIt + Gazebo 闭环 | ⬜ 待实现 | Gazebo 侧缺 `fr3_arm_controller`，见「阶段 C」 |
 
 ## 环境
