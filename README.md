@@ -27,6 +27,28 @@ volumes:
   - /tmp/.X11-unix:/tmp/.X11-unix:rw  # RViz / Gazebo 显示到 WSLg
 ```
 
+## 新机器还原缺失资产
+
+为了控制仓库体积，以下内容**不在版本控制内**，clone 后必须补齐才能渲染模型：
+
+| 目录 | 体积 | 用途 |
+|---|---|---|
+| `franka_ros2_ws/src/franka_description/meshes/` | ~190 MB | RViz / Gazebo 的网格模型 |
+| `olvx_descriptions_module/` | ~127 MB | 与 FR3 无关 |
+| `zed_description/` | ~8.6 MB | 与 FR3 无关 |
+
+补齐网格（版本需与 `franka_ros2_ws/src/dependency.repos` 一致，当前锁定 `2.9.0`）：
+
+```bash
+cd franka_ros2_ws/src
+git clone --depth 1 --branch 2.9.0 \
+  https://github.com/frankarobotics/franka_description.git /tmp/fd
+cp -r /tmp/fd/meshes franka_description/
+rm -rf /tmp/fd
+```
+
+后两个包只在用到对应硬件时才需要，按 `dependency.repos` 另行拉取即可。
+
 ## 进入开发容器
 
 ```bash
